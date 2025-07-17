@@ -32652,3 +32652,550 @@
 #50 E:\\Learning\\WGProject\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(23): require_once('E:\\\\Learning\\\\WGP...')
 #51 {main}
 "} 
+[2025-07-14 12:50:06] local.ERROR: SQLSTATE[HY000] [1049] Unknown database 'wgrooms2' (Connection: mysql, SQL: select * from `sessions` where `id` = sE0nrncDQ9clKygbct4vcyyws1YyVtqvjiiM2xDj limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 1049): SQLSTATE[HY000] [1049] Unknown database 'wgrooms2' (Connection: mysql, SQL: select * from `sessions` where `id` = sE0nrncDQ9clKygbct4vcyyws1YyVtqvjiiM2xDj limit 1) at F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:825)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(779): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
+#1 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(398): Illuminate\\Database\\Connection->run('select * from `...', Array, Object(Closure))
+#2 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3106): Illuminate\\Database\\Connection->select('select * from `...', Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3091): Illuminate\\Database\\Query\\Builder->runSelect()
+#4 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3676): Illuminate\\Database\\Query\\Builder->Illuminate\\Database\\Query\\{closure}()
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3090): Illuminate\\Database\\Query\\Builder->onceWithColumns(Array, Object(Closure))
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Concerns\\BuildsQueries.php(344): Illuminate\\Database\\Query\\Builder->get(Array)
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3013): Illuminate\\Database\\Query\\Builder->first(Array)
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\DatabaseSessionHandler.php(97): Illuminate\\Database\\Query\\Builder->find('sE0nrncDQ9clKyg...')
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(117): Illuminate\\Session\\DatabaseSessionHandler->read('sE0nrncDQ9clKyg...')
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(105): Illuminate\\Session\\Store->readFromHandler()
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(89): Illuminate\\Session\\Store->loadSession()
+#12 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(147): Illuminate\\Session\\Store->start()
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Support\\helpers.php(399): Illuminate\\Session\\Middleware\\StartSession->Illuminate\\Session\\Middleware\\{closure}(Object(Illuminate\\Session\\Store))
+#14 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(144): tap(Object(Illuminate\\Session\\Store), Object(Closure))
+#15 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(116): Illuminate\\Session\\Middleware\\StartSession->startSession(Object(Illuminate\\Http\\Request), Object(Illuminate\\Session\\Store))
+#16 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(64): Illuminate\\Session\\Middleware\\StartSession->handleStatefulRequest(Object(Illuminate\\Http\\Request), Object(Illuminate\\Session\\Store), Object(Closure))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Session\\Middleware\\StartSession->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse.php(37): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#19 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#20 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\EncryptCookies.php(75): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#21 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\EncryptCookies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#22 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#23 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(807): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#24 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack(Object(Illuminate\\Routing\\Route), Object(Illuminate\\Http\\Request))
+#25 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(750): Illuminate\\Routing\\Router->runRoute(Object(Illuminate\\Http\\Request), Object(Illuminate\\Routing\\Route))
+#26 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute(Object(Illuminate\\Http\\Request))
+#27 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(201): Illuminate\\Routing\\Router->dispatch(Object(Illuminate\\Http\\Request))
+#28 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}(Object(Illuminate\\Http\\Request))
+#29 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#30 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#31 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#32 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#33 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#34 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#35 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#36 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#37 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#38 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#39 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\HandleCors.php(49): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#40 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#41 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#42 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#43 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#44 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#45 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#46 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#47 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
+#48 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
+#49 F:\\Project\\Booking-Room-System\\public\\index.php(18): Illuminate\\Foundation\\Application->handleRequest(Object(Illuminate\\Http\\Request))
+#50 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(23): require_once('F:\\\\Project\\\\Book...')
+#51 {main}
+
+[previous exception] [object] (PDOException(code: 1049): SQLSTATE[HY000] [1049] Unknown database 'wgrooms2' at F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connectors\\Connector.php:66)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connectors\\Connector.php(66): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connectors\\Connector.php(44): Illuminate\\Database\\Connectors\\Connector->createPdoConnection('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#2 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connectors\\MySqlConnector.php(24): Illuminate\\Database\\Connectors\\Connector->createConnection('mysql:host=127....', Array, Array)
+#3 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connectors\\ConnectionFactory.php(185): Illuminate\\Database\\Connectors\\MySqlConnector->connect(Array)
+#4 [internal function]: Illuminate\\Database\\Connectors\\ConnectionFactory->Illuminate\\Database\\Connectors\\{closure}()
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(1231): call_user_func(Object(Closure))
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(512): Illuminate\\Database\\Connection->getPdo()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(407): Illuminate\\Database\\Connection->getPdoForSelect(false)
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(812): Illuminate\\Database\\Connection->Illuminate\\Database\\{closure}('select * from `...', Array)
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(779): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(398): Illuminate\\Database\\Connection->run('select * from `...', Array, Object(Closure))
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3106): Illuminate\\Database\\Connection->select('select * from `...', Array, false)
+#12 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3091): Illuminate\\Database\\Query\\Builder->runSelect()
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3676): Illuminate\\Database\\Query\\Builder->Illuminate\\Database\\Query\\{closure}()
+#14 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3090): Illuminate\\Database\\Query\\Builder->onceWithColumns(Array, Object(Closure))
+#15 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Concerns\\BuildsQueries.php(344): Illuminate\\Database\\Query\\Builder->get(Array)
+#16 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Query\\Builder.php(3013): Illuminate\\Database\\Query\\Builder->first(Array)
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\DatabaseSessionHandler.php(97): Illuminate\\Database\\Query\\Builder->find('sE0nrncDQ9clKyg...')
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(117): Illuminate\\Session\\DatabaseSessionHandler->read('sE0nrncDQ9clKyg...')
+#19 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(105): Illuminate\\Session\\Store->readFromHandler()
+#20 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php(89): Illuminate\\Session\\Store->loadSession()
+#21 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(147): Illuminate\\Session\\Store->start()
+#22 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Support\\helpers.php(399): Illuminate\\Session\\Middleware\\StartSession->Illuminate\\Session\\Middleware\\{closure}(Object(Illuminate\\Session\\Store))
+#23 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(144): tap(Object(Illuminate\\Session\\Store), Object(Closure))
+#24 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(116): Illuminate\\Session\\Middleware\\StartSession->startSession(Object(Illuminate\\Http\\Request), Object(Illuminate\\Session\\Store))
+#25 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(64): Illuminate\\Session\\Middleware\\StartSession->handleStatefulRequest(Object(Illuminate\\Http\\Request), Object(Illuminate\\Session\\Store), Object(Closure))
+#26 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Session\\Middleware\\StartSession->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#27 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse.php(37): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#28 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#29 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\EncryptCookies.php(75): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#30 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\EncryptCookies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#31 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#32 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(807): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#33 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack(Object(Illuminate\\Routing\\Route), Object(Illuminate\\Http\\Request))
+#34 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(750): Illuminate\\Routing\\Router->runRoute(Object(Illuminate\\Http\\Request), Object(Illuminate\\Routing\\Route))
+#35 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute(Object(Illuminate\\Http\\Request))
+#36 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(201): Illuminate\\Routing\\Router->dispatch(Object(Illuminate\\Http\\Request))
+#37 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}(Object(Illuminate\\Http\\Request))
+#38 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#39 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#40 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#41 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#42 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#43 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#44 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#45 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#46 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#47 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#48 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\HandleCors.php(49): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#49 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#50 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#51 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#52 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#53 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#54 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#55 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#56 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
+#57 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
+#58 F:\\Project\\Booking-Room-System\\public\\index.php(18): Illuminate\\Foundation\\Application->handleRequest(Object(Illuminate\\Http\\Request))
+#59 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(23): require_once('F:\\\\Project\\\\Book...')
+#60 {main}
+"} 
+[2025-07-16 15:46:39] local.ERROR: View [admin.bookings.edit] not found. {"userId":2,"exception":"[object] (InvalidArgumentException(code: 0): View [admin.bookings.edit] not found. at F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\View\\FileViewFinder.php:139)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\View\\FileViewFinder.php(79): Illuminate\\View\\FileViewFinder->findInPaths('admin.bookings....', Array)
+#1 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\View\\Factory.php(151): Illuminate\\View\\FileViewFinder->find('admin.bookings....')
+#2 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\helpers.php(1062): Illuminate\\View\\Factory->make('admin.bookings....', Array, Array)
+#3 F:\\Project\\Booking-Room-System\\app\\Http\\Controllers\\BookingController.php(100): view('admin.bookings....', Array)
+#4 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php(47): App\\Http\\Controllers\\BookingController->edit('535')
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php(266): Illuminate\\Routing\\ControllerDispatcher->dispatch(Object(Illuminate\\Routing\\Route), Object(App\\Http\\Controllers\\BookingController), 'edit')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php(212): Illuminate\\Routing\\Route->runController()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(808): Illuminate\\Routing\\Route->run()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(170): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}(Object(Illuminate\\Http\\Request))
+#9 F:\\Project\\Booking-Room-System\\app\\Http\\Middleware\\AdminMiddleware.php(31): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): App\\Http\\Middleware\\AdminMiddleware->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Middleware\\SubstituteBindings.php(51): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#12 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken.php(88): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#14 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#15 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\View\\Middleware\\ShareErrorsFromSession.php(49): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#16 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\View\\Middleware\\ShareErrorsFromSession->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(121): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php(64): Illuminate\\Session\\Middleware\\StartSession->handleStatefulRequest(Object(Illuminate\\Http\\Request), Object(Illuminate\\Session\\Store), Object(Closure))
+#19 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Session\\Middleware\\StartSession->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#20 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse.php(37): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#21 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#22 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Cookie\\Middleware\\EncryptCookies.php(75): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#23 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Cookie\\Middleware\\EncryptCookies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#24 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#25 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(807): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#26 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack(Object(Illuminate\\Routing\\Route), Object(Illuminate\\Http\\Request))
+#27 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(750): Illuminate\\Routing\\Router->runRoute(Object(Illuminate\\Http\\Request), Object(Illuminate\\Routing\\Route))
+#28 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute(Object(Illuminate\\Http\\Request))
+#29 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(201): Illuminate\\Routing\\Router->dispatch(Object(Illuminate\\Http\\Request))
+#30 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}(Object(Illuminate\\Http\\Request))
+#31 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#32 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#33 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#34 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#35 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#36 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#37 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#38 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#39 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#40 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#41 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\HandleCors.php(49): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#42 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#43 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#44 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#45 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#46 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle(Object(Illuminate\\Http\\Request), Object(Closure))
+#47 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))
+#48 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))
+#49 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
+#50 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
+#51 F:\\Project\\Booking-Room-System\\public\\index.php(18): Illuminate\\Foundation\\Application->handleRequest(Object(Illuminate\\Http\\Request))
+#52 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(23): require_once('F:\\\\Project\\\\Book...')
+#53 {main}
+"} 
+[2025-07-17 10:30:13] local.ERROR: Class "App\Domains\Sales\Controllers\Controller" not found {"exception":"[object] (Error(code: 0): Class \"App\\Domains\\Sales\\Controllers\\Controller\" not found at F:\\Project\\Booking-Room-System\\app\\Domains\\Sales\\Controllers\\SalesMissionController.php:20)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\composer\\ClassLoader.php(576): include()
+#1 F:\\Project\\Booking-Room-System\\vendor\\composer\\ClassLoader.php(427): Composer\\Autoload\\{closure}('F:\\\\Project\\\\Book...')
+#2 [internal function]: Composer\\Autoload\\ClassLoader->loadClass('App\\\\Domains\\\\Sal...')
+#3 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php(1117): is_a('App\\\\Domains\\\\Sal...', 'Illuminate\\\\Rout...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php(1054): Illuminate\\Routing\\Route->controllerMiddleware()
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php(820): Illuminate\\Routing\\Route->gatherMiddleware()
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(211): Illuminate\\Routing\\Router->gatherRouteMiddleware(Object(Illuminate\\Routing\\Route))
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(148): Illuminate\\Foundation\\Console\\RouteListCommand->getMiddleware(Object(Illuminate\\Routing\\Route))
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(118): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation(Object(Illuminate\\Routing\\Route))
+#9 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}(Object(Illuminate\\Routing\\Route), 63)
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Arr.php(609): array_map(Object(Closure), Array, Array)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Collections\\Collection.php(799): Illuminate\\Support\\Arr::map(Array, Object(Closure))
+#12 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(117): Illuminate\\Support\\Collection->map(Object(Closure))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteListCommand.php(103): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#14 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#15 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#16 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#19 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#20 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#21 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#22 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#23 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteListCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#24 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#25 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#26 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#27 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#28 {main}
+"} 
+[2025-07-17 10:35:48] local.ERROR: Unable to prepare route [sales/reports/surveys/data] for serialization. Another route has already been assigned name [sales_mission.reports.surveys.data]. {"exception":"[object] (LogicException(code: 0): Unable to prepare route [sales/reports/surveys/data] for serialization. Another route has already been assigned name [sales_mission.reports.surveys.data]. at F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php:248)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(209): Illuminate\\Routing\\AbstractRouteCollection->addToSymfonyRoutesCollection(Object(Symfony\\Component\\Routing\\RouteCollection), Object(Illuminate\\Routing\\Route))
+#1 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\RouteCollection.php(247): Illuminate\\Routing\\AbstractRouteCollection->toSymfonyRouteCollection()
+#2 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(193): Illuminate\\Routing\\RouteCollection->toSymfonyRouteCollection()
+#3 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(164): Illuminate\\Routing\\AbstractRouteCollection->dumper()
+#4 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteCacheCommand.php(109): Illuminate\\Routing\\AbstractRouteCollection->compile()
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteCacheCommand.php(68): Illuminate\\Foundation\\Console\\RouteCacheCommand->buildRouteCacheFile(Object(Illuminate\\Routing\\RouteCollection))
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteCacheCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteCacheCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 10:37:07] local.ERROR: Unable to prepare route [sm/reports/export] for serialization. Another route has already been assigned name [sales_mission.reports.export]. {"exception":"[object] (LogicException(code: 0): Unable to prepare route [sm/reports/export] for serialization. Another route has already been assigned name [sales_mission.reports.export]. at F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php:248)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(209): Illuminate\\Routing\\AbstractRouteCollection->addToSymfonyRoutesCollection(Object(Symfony\\Component\\Routing\\RouteCollection), Object(Illuminate\\Routing\\Route))
+#1 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\RouteCollection.php(247): Illuminate\\Routing\\AbstractRouteCollection->toSymfonyRouteCollection()
+#2 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(193): Illuminate\\Routing\\RouteCollection->toSymfonyRouteCollection()
+#3 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\AbstractRouteCollection.php(164): Illuminate\\Routing\\AbstractRouteCollection->dumper()
+#4 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteCacheCommand.php(109): Illuminate\\Routing\\AbstractRouteCollection->compile()
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\RouteCacheCommand.php(68): Illuminate\\Foundation\\Console\\RouteCacheCommand->buildRouteCacheFile(Object(Illuminate\\Routing\\RouteCollection))
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteCacheCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Illuminate\\Foundation\\Console\\RouteCacheCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 10:44:01] local.INFO: Report getData parameters: {"report_type":"bookings","time_period":"monthly","year":"2025","month":"7","quarter":3.0} 
+[2025-07-17 10:44:01] local.DEBUG: getDateRange params {"timePeriod":"monthly","year":2025,"month":7,"quarter":3,"types":{"year":"integer","month":"integer","quarter":"integer"}} 
+[2025-07-17 10:44:01] local.DEBUG: getDateRange result {"start":"2025-07-01 00:00:00","end":"2025-07-31 23:59:59"} 
+[2025-07-17 10:44:06] local.INFO: Export Request Parameters: {"report_type":"bookings","time_period":"monthly","year":"2025","month":"7","format":"excel","include_charts":false} 
+[2025-07-17 10:44:06] local.DEBUG: getDateRange params {"timePeriod":"monthly","year":2025,"month":7,"quarter":0,"types":{"year":"integer","month":"integer","quarter":"integer"}} 
+[2025-07-17 10:44:06] local.DEBUG: getDateRange result {"start":"2025-07-01 00:00:00","end":"2025-07-31 23:59:59"} 
+[2025-07-17 10:44:06] local.INFO: Export Date Range {"start":"2025-07-01","end":"2025-07-31"} 
+[2025-07-17 10:44:06] local.INFO: Exporting file: bookings_report_monthly_20250717_104406.xlsx  
+[2025-07-17 11:05:41] local.DEBUG: ActivityReportController@index called  
+[2025-07-17 11:05:44] local.DEBUG: ActivityReportController@getData input {"report_type":"employee_activity","time_period":"monthly","year":"2025","month":"7"} 
+[2025-07-17 11:05:44] local.DEBUG: Parsed params {"reportType":"employee_activity","timePeriod":"monthly","year":"2025","month":"7","quarter":null} 
+[2025-07-17 11:05:44] local.DEBUG: ActivityReportController@getDateRange input {"timePeriod":"monthly","year":"2025 (type: string)","month":"7 (type: string)","quarter":" (type: NULL)"} 
+[2025-07-17 11:05:44] local.DEBUG: ActivityReportController@getDateRange output {"start":"2025-07-01 00:00:00","end":"2025-07-31 23:59:59","period":"monthly"} 
+[2025-07-17 11:05:44] local.DEBUG: Total activities before filter: 312  
+[2025-07-17 11:05:44] local.DEBUG: Total activities after date filter: 2  
+[2025-07-17 11:05:44] local.DEBUG: SQL Query: select * from `activities` where `start_datetime` between ? and ? {"bindings":["2025-07-01 00:00:00","2025-07-31 23:59:59"]} 
+[2025-07-17 11:05:44] local.DEBUG: Report Type: employee_activity  
+[2025-07-17 11:05:44] local.DEBUG: Executed queries: [{"query":"select count(*) as aggregate from `activities`","bindings":[],"time":0.26},{"query":"select count(*) as aggregate from `activities` where `start_datetime` between ? and ?","bindings":["2025-07-01 00:00:00","2025-07-31 23:59:59"],"time":0.21},{"query":"select `activities`.`name`, `departments`.`name` as `department`, `activities`.`start_datetime`, `activities`.`end_datetime`, `activities`.`activity_type` as `category`, `activities`.`description`, `activities`.`city`, `activities`.`province` from `activities` left join `employees` on `activities`.`name` = `employees`.`name` left join `departments` on `activities`.`department_id` = `departments`.`id` where `start_datetime` between ? and ? order by `activities`.`start_datetime` asc","bindings":["2025-07-01 00:00:00","2025-07-31 23:59:59"],"time":13.33}] 
+[2025-07-17 11:05:44] local.DEBUG: Found 2 activities  
+[2025-07-17 11:05:48] local.INFO: Report getData parameters: {"report_type":"bookings","time_period":"monthly","year":"2025","month":"7","quarter":3.0} 
+[2025-07-17 11:05:48] local.DEBUG: getDateRange params {"timePeriod":"monthly","year":2025,"month":7,"quarter":3,"types":{"year":"integer","month":"integer","quarter":"integer"}} 
+[2025-07-17 11:05:48] local.DEBUG: getDateRange result {"start":"2025-07-01 00:00:00","end":"2025-07-31 23:59:59"} 
+[2025-07-17 11:19:56] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting T_VARIABLE on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting T_VARIABLE on line 1 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php echo 'Emp...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('echo 'Employees...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('echo 'Employees...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('echo 'Employees...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 11:32:23] local.INFO: adminDailySchedule: Method entry.  
+[2025-07-17 11:32:30] local.INFO: adminDailySchedule: Method entry.  
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":209,"original_start":"2025-06-09 13:30:00","original_end":"2025-06-10 15:30:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"09:00","index":0,"slot_time":"09:00","next_slot_time":"09:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"09:00","adjusted_end":"15:30"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":209,"company_name":"WORLD BANK  - INTERNATIONAL FINANCE CORPORATION (IFC)","activity_start":"13:30","activity_end":"15:30","calculated_totalSlots":13,"final_rowspan_for_view":13} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"09:30","index":1} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:00","index":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:30","index":3} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:00","index":4} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:30","index":5} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"12:00","index":6} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"12:30","index":7} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"13:00","index":8} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"13:30","index":9} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"14:00","index":10} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"14:30","index":11} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"15:00","index":12} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":186,"original_start":"2025-06-10 10:30:00","original_end":"2025-06-10 11:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"10:30","index":3,"slot_time":"10:30","next_slot_time":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"10:30","adjusted_end":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":186,"company_name":"DR. CIPTO MANGUNKUSUMO RUMAH SAKIT UMUM PUSAT NASIONAL / RSCM","activity_start":"10:30","activity_end":"11:00","calculated_totalSlots":1,"final_rowspan_for_view":1} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":182,"original_start":"2025-06-10 13:00:00","original_end":"2025-06-10 14:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"13:00","index":8,"slot_time":"13:00","next_slot_time":"13:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"13:00","adjusted_end":"14:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":182,"company_name":"KERETA API LOGISTIK","activity_start":"13:00","activity_end":"14:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"13:30","index":9} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":248,"original_start":"2025-06-10 09:00:00","original_end":"2025-06-10 10:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"09:00","index":0,"slot_time":"09:00","next_slot_time":"09:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"09:00","adjusted_end":"10:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":248,"company_name":"INDONESIA PRIMA PROPERTY","activity_start":"09:00","activity_end":"10:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"09:30","index":1} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":237,"original_start":"2025-06-10 08:00:00","original_end":"2025-06-10 09:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":255,"original_start":"2025-06-10 11:00:00","original_end":"2025-06-10 12:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"11:00","index":4,"slot_time":"11:00","next_slot_time":"11:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"11:00","adjusted_end":"12:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":255,"company_name":"MAJU AMAN SEJAHTERA","activity_start":"11:00","activity_end":"12:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:30","index":5} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":235,"original_start":"2025-06-10 09:00:00","original_end":"2025-06-10 11:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"09:00","index":0,"slot_time":"09:00","next_slot_time":"09:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"09:00","adjusted_end":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":235,"company_name":"SAKA ENERGY","activity_start":"09:00","activity_end":"11:00","calculated_totalSlots":4,"final_rowspan_for_view":4} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"09:30","index":1} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:00","index":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:30","index":3} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":262,"original_start":"2025-06-10 11:00:00","original_end":"2025-06-10 12:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"11:00","index":4,"slot_time":"11:00","next_slot_time":"11:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"11:00","adjusted_end":"12:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":262,"company_name":"TRIPACIFIC ELECTRINDO","activity_start":"11:00","activity_end":"12:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:30","index":5} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":249,"original_start":"2025-06-10 15:00:00","original_end":"2025-06-10 16:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"15:00","index":12,"slot_time":"15:00","next_slot_time":"15:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"15:00","adjusted_end":"16:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":249,"company_name":"PLAZA INDONESIA REALTY","activity_start":"15:00","activity_end":"16:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"15:30","index":13} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":202,"original_start":"2025-06-10 14:00:00","original_end":"2025-06-10 15:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"14:00","index":10,"slot_time":"14:00","next_slot_time":"14:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"14:00","adjusted_end":"15:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":202,"company_name":"WILSON SURYA UNGGUL","activity_start":"14:00","activity_end":"15:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"14:30","index":11} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":269,"original_start":"2025-06-10 10:00:00","original_end":"2025-06-10 12:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"10:00","index":2,"slot_time":"10:00","next_slot_time":"10:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"10:00","adjusted_end":"12:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":269,"company_name":"BUKITNUSA INDAHPERKASA","activity_start":"10:00","activity_end":"12:00","calculated_totalSlots":4,"final_rowspan_for_view":4} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:30","index":3} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:00","index":4} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:30","index":5} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":301,"original_start":"2025-06-10 11:00:00","original_end":"2025-06-10 11:30:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"11:00","index":4,"slot_time":"11:00","next_slot_time":"11:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"11:00","adjusted_end":"11:30"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":301,"company_name":"BP BERAU","activity_start":"11:00","activity_end":"11:30","calculated_totalSlots":1,"final_rowspan_for_view":1} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":300,"original_start":"2025-06-10 10:30:00","original_end":"2025-06-10 11:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"10:30","index":3,"slot_time":"10:30","next_slot_time":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"10:30","adjusted_end":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":300,"company_name":"NESTLE INDONESIA","activity_start":"10:30","activity_end":"11:00","calculated_totalSlots":1,"final_rowspan_for_view":1} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":299,"original_start":"2025-06-10 10:00:00","original_end":"2025-06-10 10:30:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"10:00","index":2,"slot_time":"10:00","next_slot_time":"10:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"10:00","adjusted_end":"10:30"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":299,"company_name":"NESTLE INDONESIA","activity_start":"10:00","activity_end":"10:30","calculated_totalSlots":1,"final_rowspan_for_view":1} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":308,"original_start":"2025-06-10 13:00:00","original_end":"2025-06-10 14:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"13:00","index":8,"slot_time":"13:00","next_slot_time":"13:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"13:00","adjusted_end":"14:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":308,"company_name":"ASEAN CENTRE FOR ENERGY (ACE)","activity_start":"13:00","activity_end":"14:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"13:30","index":9} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":309,"original_start":"2025-06-10 16:00:00","original_end":"2025-06-10 17:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"16:00","index":14,"slot_time":"16:00","next_slot_time":"16:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"16:00","adjusted_end":"17:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":309,"company_name":"THE BODY SHOP","activity_start":"16:00","activity_end":"17:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"16:30","index":15} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":189,"original_start":"2025-06-10 11:00:00","original_end":"2025-06-10 12:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"11:00","index":4,"slot_time":"11:00","next_slot_time":"11:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"11:00","adjusted_end":"12:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":189,"company_name":"UNIVERSITAS INDONESIA FAKULTAS KEDOKTERAN","activity_start":"11:00","activity_end":"12:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"11:30","index":5} 
+[2025-07-17 11:32:30] local.INFO: Processing activity {"activity_id":291,"original_start":"2025-06-10 10:00:00","original_end":"2025-06-10 11:00:00"} 
+[2025-07-17 11:32:30] local.INFO: Found first slot {"slot":"10:00","index":2,"slot_time":"10:00","next_slot_time":"10:30"} 
+[2025-07-17 11:32:30] local.INFO: Time bounds {"adjusted_start":"10:00","adjusted_end":"11:00"} 
+[2025-07-17 11:32:30] local.INFO: Rowspan calculation for view {"activity_id":291,"company_name":"KEMENTERIAN PARIWISATA DAN EKONOMI KREATIF (KEMENPAREKRAF)","activity_start":"10:00","activity_end":"11:00","calculated_totalSlots":2,"final_rowspan_for_view":2} 
+[2025-07-17 11:32:30] local.INFO: Marking continuation slot {"slot":"10:30","index":3} 
+[2025-07-17 12:20:13] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 3 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 3 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\n// Test ...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\n// Test creati...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\n// Test creati...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\n// Test creati...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 12:31:06] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 3 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 3 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\n// Test ...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\n// Test the sl...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\n// Test the sl...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\n// Test the sl...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 13:08:27] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\necho '==...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\necho '=== CURR...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\necho '=== CURR...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\necho '=== CURR...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 13:20:34] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\necho '==...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\necho '=== MINI...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\necho '=== MINI...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\necho '=== MINI...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 13:22:09] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\necho '==...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\necho '=== MINI...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\necho '=== MINI...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\necho '=== MINI...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
+[2025-07-17 13:37:58] local.INFO: Sending new sales mission notification for activity ID: 351 to Group ID: 120363418930872751@g.us  
+[2025-07-17 13:37:58] local.INFO: Fonnte API Response:  {"response":"{\"detail\":\"success! message in queue\",\"id\":[\"108794381\"],\"process\":\"pending\",\"quota\":{\"628112949016\":{\"details\":\"deduced from total quota\",\"quota\":994,\"remaining\":993,\"used\":1}},\"requestid\":36628095,\"status\":true,\"target\":[\"120363418930872751@g.us\"]}","http_code":200} 
+[2025-07-17 13:38:44] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 7 at F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Exception\\ParseErrorException.php:44)
+[stacktrace]
+#0 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(306): Psy\\Exception\\ParseErrorException::fromParseError(Object(PhpParser\\Error))
+#1 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\CodeCleaner.php(240): Psy\\CodeCleaner->parse('<?php \\necho '==...', false)
+#2 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(852): Psy\\CodeCleaner->clean(Array, false)
+#3 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(881): Psy\\Shell->addCode('\\necho '=== TEST...', true)
+#4 F:\\Project\\Booking-Room-System\\vendor\\psy\\psysh\\src\\Shell.php(1390): Psy\\Shell->setCode('\\necho '=== TEST...', true)
+#5 F:\\Project\\Booking-Room-System\\vendor\\laravel\\tinker\\src\\Console\\TinkerCommand.php(76): Psy\\Shell->execute('\\necho '=== TEST...')
+#6 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(36): Laravel\\Tinker\\Console\\TinkerCommand->handle()
+#7 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#8 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure(Object(Closure))
+#9 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod(Object(Illuminate\\Foundation\\Application), Array, Object(Closure))
+#10 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Container\\Container.php(696): Illuminate\\Container\\BoundMethod::call(Object(Illuminate\\Foundation\\Application), Array, Array, NULL)
+#11 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(213): Illuminate\\Container\\Container->call(Array)
+#12 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Command\\Command.php(279): Illuminate\\Console\\Command->execute(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#13 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Console\\Command.php(182): Symfony\\Component\\Console\\Command\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Illuminate\\Console\\OutputStyle))
+#14 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(1094): Illuminate\\Console\\Command->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#15 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(342): Symfony\\Component\\Console\\Application->doRunCommand(Object(Laravel\\Tinker\\Console\\TinkerCommand), Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#16 F:\\Project\\Booking-Room-System\\vendor\\symfony\\console\\Application.php(193): Symfony\\Component\\Console\\Application->doRun(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#17 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Console\\Kernel.php(198): Symfony\\Component\\Console\\Application->run(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#18 F:\\Project\\Booking-Room-System\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle(Object(Symfony\\Component\\Console\\Input\\ArgvInput), Object(Symfony\\Component\\Console\\Output\\ConsoleOutput))
+#19 F:\\Project\\Booking-Room-System\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
+#20 {main}
+"} 
