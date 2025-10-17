@@ -104,6 +104,28 @@ class BookingController extends Controller
         ]);
     }
 
+    // Get rooms filtered by participant count (AJAX)
+    public function getRoomsByCapacity($count)
+    {
+        $participantCount = (int) $count;
+
+        // Get rooms where min_capacity is null OR min_capacity <= participant count
+        // AND capacity >= participant count
+        $rooms = MeetingRoom::where(function ($query) use ($participantCount) {
+            $query->whereNull('min_capacity')
+                ->orWhere('min_capacity', '<=', $participantCount);
+        })
+            ->where('capacity', '>=', $participantCount)
+            ->orderBy('capacity', 'asc')
+            ->get(['id', 'name', 'capacity', 'min_capacity', 'description', 'facilities']);
+
+        return response()->json([
+            'success' => true,
+            'count' => $rooms->count(),
+            'rooms' => $rooms,
+        ]);
+    }
+
     // Form edit booking
     public function edit($id)
     {

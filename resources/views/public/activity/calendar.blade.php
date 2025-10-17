@@ -83,7 +83,7 @@
         </div>
         
         <!-- Calendar Container -->
-        <div id="calendar-container" class="max-w-screen-xl mx-auto bg-white/15 backdrop-blur-lg rounded-lg shadow-xl border border-white/20 overflow-hidden">
+        <div id="calendar-container" class="max-w-screen-xl mx-auto bg-white/15 backdrop-blur-lg rounded-lg shadow-xl border border-white/20 overflow-x-auto">
             <div id="calendar" class="min-w-[600px]"></div>
         </div>
     </div>
@@ -297,7 +297,8 @@
         border: 1px solid rgba(255, 255, 255, 0.2) !important;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
         padding: 1.5rem !important;
-        overflow: hidden !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
     }
 
     @media (max-width: 640px) {

@@ -37,6 +37,7 @@ Route::get('/', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 Route::get('/available-times', [BookingController::class, 'getAvailableTimes'])->name('available.times');
 Route::get('/room-info/{id}', [BookingController::class, 'getRoomInfo'])->name('room.info');
+Route::get('/rooms-by-capacity/{count}', [BookingController::class, 'getRoomsByCapacity'])->name('rooms.by.capacity');
 
 // Route untuk Activity Management (user side)
 Route::get('/activity/create', [ActivityController::class, 'create'])->name('activity.create');

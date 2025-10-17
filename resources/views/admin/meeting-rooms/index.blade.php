@@ -152,19 +152,42 @@
     <div class="bg-white p-6 rounded-xl shadow-xl max-w-2xl w-full mx-4 transform transition-transform duration-300 scale-100">
         <h3 class="text-xl font-bold text-center mb-4">Tambah Ruang Meeting</h3>
         
+        <!-- Validation Errors -->
+        @if ($errors->any())
+        <div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <div class="flex items-start">
+                <svg class="w-5 h-5 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                </svg>
+                <div class="flex-1">
+                    <p class="font-medium text-sm mb-1">Terjadi kesalahan:</p>
+                    <ul class="list-disc list-inside text-sm space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+        @endif
+        
         <form action="{{ route($routePrefix.'.meeting_rooms.store') }}" method="POST" class="space-y-6">
             @csrf
             
             <div class="space-y-2">
-                <label for="name" class="block text-sm font-medium text-gray-700">Nama Ruang</label>
+                <label for="name" class="block text-sm font-medium text-gray-700">Nama Ruang <span class="text-red-500">*</span></label>
                 <input 
                     type="text" 
                     id="name" 
                     name="name" 
-                    class="w-full p-3 text-sm text-gray-700 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
+                    value="{{ old('name') }}"
+                    class="w-full p-3 text-sm text-gray-700 border @error('name') border-red-500 @else border-gray-300 @enderror rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
                     placeholder="Masukkan nama ruang meeting"
                     required
                 />
+                @error('name')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -174,10 +197,14 @@
                         type="number" 
                         id="capacity" 
                         name="capacity" 
+                        value="{{ old('capacity') }}"
                         min="1"
-                        class="w-full p-3 text-sm text-gray-700 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
+                        class="w-full p-3 text-sm text-gray-700 border @error('capacity') border-red-500 @else border-gray-300 @enderror rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
                         placeholder="Jumlah orang maksimal"
                     />
+                    @error('capacity')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
                 
                 <div class="space-y-2">
@@ -188,10 +215,14 @@
                         type="number" 
                         id="min_capacity" 
                         name="min_capacity" 
+                        value="{{ old('min_capacity') }}"
                         min="1"
-                        class="w-full p-3 text-sm text-gray-700 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
+                        class="w-full p-3 text-sm text-gray-700 border @error('min_capacity') border-red-500 @else border-gray-300 @enderror rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
                         placeholder="Minimum peserta untuk booking"
                     />
+                    @error('min_capacity')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                     <p class="text-xs text-gray-500 mt-1">Jika diisi, ruangan hanya bisa dibooking jika jumlah peserta memenuhi minimum ini</p>
                 </div>
             </div>
@@ -202,9 +233,12 @@
                     id="description" 
                     name="description" 
                     rows="4" 
-                    class="w-full p-3 text-sm text-gray-700 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
+                    class="w-full p-3 text-sm text-gray-700 border @error('description') border-red-500 @else border-gray-300 @enderror rounded-lg bg-gray-50 focus:ring-primary focus:border-primary transition-all shadow-sm" 
                     placeholder="Deskripsi ruangan, informasi tambahan, dll."
-                ></textarea>
+                >{{ old('description') }}</textarea>
+                @error('description')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
             </div>
             
             <div class="space-y-2">
@@ -365,6 +399,15 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Auto-open modal if validation errors exist
+        @if ($errors->any())
+            const addRoomModal = document.getElementById('addRoomModal');
+            if (addRoomModal) {
+                addRoomModal.classList.remove('hidden');
+                addRoomModal.classList.add('flex');
+            }
+        @endif
+        
         // Search functionality
         const searchInput = document.getElementById('searchRooms');
         const roomRows = document.querySelectorAll('.room-row');
@@ -414,6 +457,47 @@
         cancelAddRoom.addEventListener('click', function() {
             addRoomModal.classList.add('hidden');
             addRoomModal.classList.remove('flex');
+        });
+        
+        // Add Room Form Validation
+        const addRoomForm = addRoomModal.querySelector('form');
+        const addCapacity = document.getElementById('capacity');
+        const addMinCapacity = document.getElementById('min_capacity');
+        
+        addRoomForm.addEventListener('submit', function(e) {
+            const name = document.getElementById('name').value.trim();
+            const capacity = parseInt(addCapacity.value) || 0;
+            const minCapacity = parseInt(addMinCapacity.value) || 0;
+            
+            // Validate nama tidak boleh kosong
+            if (!name) {
+                e.preventDefault();
+                alert('Nama ruang meeting harus diisi!');
+                document.getElementById('name').focus();
+                return false;
+            }
+            
+            // Validate min_capacity tidak boleh lebih besar dari capacity
+            if (minCapacity > 0 && capacity > 0 && minCapacity > capacity) {
+                e.preventDefault();
+                alert('Kapasitas minimum tidak boleh lebih besar dari kapasitas maksimal!');
+                addMinCapacity.focus();
+                return false;
+            }
+        });
+        
+        // Real-time validation for add form
+        addMinCapacity.addEventListener('input', function() {
+            const capacity = parseInt(addCapacity.value) || 0;
+            const minCapacity = parseInt(this.value) || 0;
+            
+            if (minCapacity > capacity && capacity > 0) {
+                this.setCustomValidity('Minimum tidak boleh lebih besar dari maksimal');
+                this.classList.add('border-red-500');
+            } else {
+                this.setCustomValidity('');
+                this.classList.remove('border-red-500');
+            }
         });
 
         // Edit Room Modal
@@ -471,6 +555,46 @@
         cancelEditRoom.addEventListener('click', function() {
             editRoomModal.classList.add('hidden');
             editRoomModal.classList.remove('flex');
+        });
+        
+        // Edit Room Form Validation
+        const editCapacity = document.getElementById('edit-capacity');
+        const editMinCapacity = document.getElementById('edit-min_capacity');
+        
+        editRoomForm.addEventListener('submit', function(e) {
+            const name = document.getElementById('edit-name').value.trim();
+            const capacity = parseInt(editCapacity.value) || 0;
+            const minCapacity = parseInt(editMinCapacity.value) || 0;
+            
+            // Validate nama tidak boleh kosong
+            if (!name) {
+                e.preventDefault();
+                alert('Nama ruang meeting harus diisi!');
+                document.getElementById('edit-name').focus();
+                return false;
+            }
+            
+            // Validate min_capacity tidak boleh lebih besar dari capacity
+            if (minCapacity > 0 && capacity > 0 && minCapacity > capacity) {
+                e.preventDefault();
+                alert('Kapasitas minimum tidak boleh lebih besar dari kapasitas maksimal!');
+                editMinCapacity.focus();
+                return false;
+            }
+        });
+        
+        // Real-time validation for edit form
+        editMinCapacity.addEventListener('input', function() {
+            const capacity = parseInt(editCapacity.value) || 0;
+            const minCapacity = parseInt(this.value) || 0;
+            
+            if (minCapacity > capacity && capacity > 0) {
+                this.setCustomValidity('Minimum tidak boleh lebih besar dari maksimal');
+                this.classList.add('border-red-500');
+            } else {
+                this.setCustomValidity('');
+                this.classList.remove('border-red-500');
+            }
         });
 
         // Delete room functionality

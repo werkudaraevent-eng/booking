@@ -88,6 +88,29 @@
                 </div>
             </div>
 
+            <!-- Jumlah Peserta (MOVED TO TOP) -->
+            <div>
+                <label for="participant_count" class="block text-sm font-medium text-white mb-2 flex items-center">
+                    <i class="fas fa-users mr-2 opacity-80"></i>
+                    Jumlah Peserta
+                </label>
+                <div class="relative">
+                    <input 
+                        type="number" 
+                        id="participant_count" 
+                        name="participant_count" 
+                        min="1"
+                        value="{{ old('participant_count', '') }}"
+                        class="form-input rounded-md pl-4 pr-4 py-2.5 w-full text-sm" 
+                        placeholder="Masukkan jumlah peserta terlebih dahulu"
+                        required>
+                </div>
+                <p class="text-white/70 text-xs mt-1">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Ruang meeting akan ditampilkan sesuai kapasitas yang Anda butuhkan
+                </p>
+            </div>
+
             <!-- Ruang Meeting -->
             <div>
                 <label for="meeting_room" class="block text-sm font-medium text-white mb-2 flex items-center">
@@ -99,18 +122,18 @@
                         id="meeting_room" 
                         name="meeting_room_id" 
                         class="form-select appearance-none w-full rounded-md pl-4 pr-10 py-2.5 text-sm" 
+                        disabled
                         required>
-                        <option value="">Pilih Ruangan</option>
-                        @foreach($meetingRooms as $room)
-                        <option value="{{ $room->id }}" {{ old('meeting_room_id') == $room->id ? 'selected' : '' }}>
-                            {{ $room->name }}
-                        </option>
-                        @endforeach
+                        <option value="">Masukkan jumlah peserta terlebih dahulu</option>
                     </select>
                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
                         <i class="fas fa-chevron-down text-xs opacity-80"></i>
                     </div>
                 </div>
+                <p id="no_rooms_warning" class="text-amber-300 text-xs mt-2 hidden flex items-center">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    <span>Tidak ada ruangan yang tersedia untuk jumlah peserta tersebut</span>
+                </p>
             </div>
 
             <!-- Time Selection Container -->
@@ -158,29 +181,6 @@
                 </div>
             </div>
 
-            <!-- Jumlah Peserta -->
-            <div>
-                <label for="participant_count" class="block text-sm font-medium text-white mb-2 flex items-center">
-                    <i class="fas fa-users mr-2 opacity-80"></i>
-                    Jumlah Peserta
-                </label>
-                <div class="relative">
-                    <input 
-                        type="number" 
-                        id="participant_count" 
-                        name="participant_count" 
-                        min="1"
-                        value="{{ old('participant_count', 1) }}"
-                        class="form-input rounded-md pl-4 pr-4 py-2.5 w-full text-sm" 
-                        placeholder="Masukkan jumlah peserta"
-                        required>
-                </div>
-                <p id="capacity_warning" class="text-amber-300 text-xs mt-2 hidden flex items-center">
-                    <i class="fas fa-exclamation-triangle mr-1"></i>
-                    <span id="capacity_warning_text"></span>
-                </p>
-            </div>
-
             <!-- Booking Type -->
             <div>
                 <label for="booking_type" class="block text-sm font-medium text-white mb-2 flex items-center">
@@ -225,10 +225,6 @@
                 class="w-full bg-white text-primary p-3 rounded-md shadow-md transform hover:scale-105 transition duration-300 hover:bg-white/90 font-medium mt-4">
                 <i class="fas fa-check-circle mr-2"></i> Submit Booking
             </button>
-            <p id="submit_disabled_message" class="text-center text-amber-300 text-sm mt-2 hidden">
-                <i class="fas fa-info-circle mr-1"></i>
-                Jumlah peserta tidak memenuhi syarat minimum ruangan yang dipilih
-            </p>
         </form>
     </div>
 </div>
@@ -393,10 +389,7 @@ class BookingTimeManager {
         this.departmentSelect= document.getElementById('department');
         this.bookingForm     = document.getElementById('bookingForm');
         this.participantInput= document.getElementById('participant_count');
-        this.capacityWarning = document.getElementById('capacity_warning');
-        this.capacityWarningText = document.getElementById('capacity_warning_text');
         this.submitButton    = document.getElementById('submit_button');
-        this.submitDisabledMsg = document.getElementById('submit_disabled_message');
     }
     getMissingElements() {
         const elements = {
@@ -409,7 +402,6 @@ class BookingTimeManager {
             departmentSelect: 'department',
             bookingForm: 'bookingForm',
             participantInput: 'participant_count',
-            capacityWarning: 'capacity_warning',
             submitButton: 'submit_button'
         };
         return Object.entries(elements)
@@ -427,19 +419,17 @@ class BookingTimeManager {
             this.departmentSelect &&
             this.bookingForm &&
             this.participantInput &&
-            this.capacityWarning &&
             this.submitButton
         );
     }
     initializeEventListeners() {
         this.dateInput.addEventListener('change', () => this.handleDateChange());
         this.roomSelect.addEventListener('change', () => {
-            this.fetchRoomInfo();
             this.fetchBookedIntervals();
         });
         this.startTimeSelect.addEventListener('change', () => this.updateEndTimeOptions());
         this.employeeSelect.addEventListener('change', () => this.handleEmployeeChange());
-        this.participantInput.addEventListener('input', () => this.validateParticipantCount());
+        this.participantInput.addEventListener('input', () => this.handleParticipantCountChange());
         
         // Jika terdapat error sebelumnya, reset form
         if (document.querySelector('.bg-red-500\\/20')) {
@@ -597,12 +587,58 @@ class BookingTimeManager {
         window.showErrorToast(message);
     }
     
+    async handleParticipantCountChange() {
+        const participantCount = parseInt(this.participantInput.value);
+        const noRoomsWarning = document.getElementById('no_rooms_warning');
+        
+        // Clear existing rooms
+        this.roomSelect.innerHTML = '<option value="">Memuat ruangan...</option>';
+        this.roomSelect.disabled = true;
+        
+        if (!participantCount || participantCount < 1) {
+            this.roomSelect.innerHTML = '<option value="">Masukkan jumlah peserta terlebih dahulu</option>';
+            this.roomSelect.disabled = true;
+            noRoomsWarning.classList.add('hidden');
+            return;
+        }
+        
+        try {
+            const response = await fetch(`{{ url('/rooms-by-capacity') }}/${participantCount}`);
+            const data = await response.json();
+            
+            if (data.success && data.rooms.length > 0) {
+                // Populate rooms dropdown
+                this.roomSelect.innerHTML = '<option value="">Pilih Ruangan</option>';
+                data.rooms.forEach(room => {
+                    const option = document.createElement('option');
+                    option.value = room.id;
+                    
+                    // Format: "Meeting Room Kecil (2 - 6 Orang)" atau "ACS Room (3 - 10 Orang)"
+                    const minCap = room.min_capacity || 1;
+                    const maxCap = room.capacity;
+                    option.textContent = `${room.name} (${minCap} - ${maxCap} Orang)`;
+                    
+                    this.roomSelect.appendChild(option);
+                });
+                this.roomSelect.disabled = false;
+                noRoomsWarning.classList.add('hidden');
+            } else {
+                // No rooms available
+                this.roomSelect.innerHTML = '<option value="">Tidak ada ruangan tersedia</option>';
+                this.roomSelect.disabled = true;
+                noRoomsWarning.classList.remove('hidden');
+            }
+        } catch (error) {
+            console.error('Error fetching rooms by capacity:', error);
+            this.roomSelect.innerHTML = '<option value="">Gagal memuat ruangan</option>';
+            this.roomSelect.disabled = true;
+        }
+    }
+    
     async fetchRoomInfo() {
         const roomId = this.roomSelect.value;
         if (!roomId) {
             this.currentRoom = null;
-            this.hideCapacityWarning();
-            this.enableSubmitButton();
             return;
         }
         
@@ -610,54 +646,35 @@ class BookingTimeManager {
             const response = await fetch(`{{ url('/room-info') }}/${roomId}`);
             const data = await response.json();
             this.currentRoom = data;
-            this.validateParticipantCount();
         } catch (error) {
             console.error('Error fetching room info:', error);
         }
     }
     
     validateParticipantCount() {
-        if (!this.currentRoom) {
-            this.hideCapacityWarning();
-            this.enableSubmitButton();
-            return;
-        }
-        
-        const participantCount = parseInt(this.participantInput.value) || 0;
-        const minCapacity = this.currentRoom.min_capacity;
-        
-        if (minCapacity && participantCount > 0 && participantCount < minCapacity) {
-            // Show warning and disable submit
-            this.showCapacityWarning(minCapacity);
-            this.disableSubmitButton();
-        } else {
-            // Hide warning and enable submit
-            this.hideCapacityWarning();
-            this.enableSubmitButton();
-        }
+        // Validation is now handled by filtering rooms on the backend
+        // This method can be kept for backward compatibility
+        return true;
     }
     
     showCapacityWarning(minCapacity) {
-        this.capacityWarningText.textContent = `Ruangan ${this.currentRoom.name} membutuhkan minimal ${minCapacity} peserta`;
-        this.capacityWarning.classList.remove('hidden');
+        // No longer needed - warnings are now in dropdown options
     }
     
     hideCapacityWarning() {
-        this.capacityWarning.classList.add('hidden');
+        // No longer needed
     }
     
     disableSubmitButton() {
         this.submitButton.disabled = true;
         this.submitButton.classList.add('opacity-50', 'cursor-not-allowed');
         this.submitButton.classList.remove('hover:scale-105');
-        this.submitDisabledMsg.classList.remove('hidden');
     }
     
     enableSubmitButton() {
         this.submitButton.disabled = false;
         this.submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
         this.submitButton.classList.add('hover:scale-105');
-        this.submitDisabledMsg.classList.add('hidden');
     }
 }
 

@@ -54,7 +54,7 @@
         /* Background */
         body {
             font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
-            background: url('{{ asset('images/bg.png') }}') no-repeat center center fixed;
+            background: url('{{ asset('images/bg.webp') }}') no-repeat center center fixed;
             background-size: cover;
             min-height: 100vh;
             color: white;
