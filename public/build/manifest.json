@@ -1,0 +1,25 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-ftUHrqJg.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/admin/dashboard/index.js": {
+    "file": "assets/index-f1vDG6mt.js",
+    "name": "index",
+    "src": "resources/js/admin/dashboard/index.js",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-zgIIiYyn.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/dashboard-booking.js": {
+    "file": "assets/dashboard-booking-DMr662gL.js",
+    "name": "dashboard-booking",
+    "src": "resources/js/dashboard-booking.js",
+    "isEntry": true
+  }
+}
