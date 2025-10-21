@@ -198,7 +198,7 @@
             </button>
         </div>
         
-        <form action="{{ route('bas.employees.update', '') }}" id="editEmployeeForm" method="POST">
+        <form action="" id="editEmployeeForm" method="POST">
             @csrf
             @method('PUT')
             <input type="hidden" id="edit_id" name="id">
@@ -453,9 +453,9 @@
                     document.getElementById('edit_female').checked = true;
                 }
                 
-                // Set the form action URL using route
-                const formAction = document.getElementById('editEmployeeForm').getAttribute('action');
-                document.getElementById('editEmployeeForm').action = formAction.replace('', '/' + employeeId);
+                // Set the form action URL using route with employee ID
+                const updateUrl = "{{ route('bas.employees.update', ':id') }}".replace(':id', employeeId);
+                document.getElementById('editEmployeeForm').action = updateUrl;
                 
                 // Show modal
                 document.getElementById('editEmployeeModal').classList.remove('hidden');
