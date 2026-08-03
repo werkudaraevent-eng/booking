@@ -29,7 +29,7 @@ class FeedbackSurveyController extends Controller
         }
 
         if ($survey->is_completed) {
-            return redirect()->route('sales_mission.surveys.public.view_feedback', ['token' => $identifier]);
+            return redirect()->route('sales_mission.surveys.public.view_feedback', ['identifier' => $identifier]);
         }
 
         // Track the view
