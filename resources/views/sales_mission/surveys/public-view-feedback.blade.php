@@ -135,6 +135,8 @@
                         </div>
                     </div>
                 </fieldset>
+
+                @include('sales_mission.surveys.partials.attachment-gallery', ['survey' => $survey])
                 
                 <div class="text-center mt-10 text-xs text-gray-500">
                     <p>Survey Token: {{ $survey->survey_token }}</p>
@@ -148,4 +150,4 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
 </body>
-</html> 
+</html>

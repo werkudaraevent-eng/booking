@@ -419,6 +419,9 @@ Route::prefix('feedback')->name('sales_mission.surveys.public.')->group(function
     Route::get('/sales-blitz', [SalesMissionFeedbackSurveyController::class, 'showSalesBlitzForm'])->name('sales_blitz_form');
     Route::post('/sales-blitz', [SalesMissionFeedbackSurveyController::class, 'submitSalesBlitzForm'])->name('sales_blitz_submit');
     Route::get('/view/{identifier}', [SalesMissionFeedbackSurveyController::class, 'publicViewFeedback'])->name('view_feedback');
+    Route::get('/view/{identifier}/attachment/{type}', [SalesMissionFeedbackSurveyController::class, 'publicAttachment'])
+        ->whereIn('type', ['visit-photo', 'business-card'])
+        ->name('attachment');
 });
 
 // Public Field Visits Routes

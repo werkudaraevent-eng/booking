@@ -290,6 +290,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        @include('sales_mission.surveys.partials.attachment-gallery', ['survey' => $survey])
                     </div>
                 </div>
                 
@@ -363,4 +365,4 @@
         </a>
     </div>
 </div>
-@endsection 
+@endsection

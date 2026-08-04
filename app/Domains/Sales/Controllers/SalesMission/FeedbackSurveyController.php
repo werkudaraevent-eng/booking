@@ -2,11 +2,13 @@
 
 namespace App\Domains\Sales\Controllers\SalesMission;
 
+use App\Domains\Sales\Services\FeedbackSurveyAttachmentService;
 use App\Http\Controllers\Controller;
 use App\Models\FeedbackSurvey;
 use App\Models\Team;
 use App\Services\FontneService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -14,9 +16,14 @@ class FeedbackSurveyController extends Controller
 {
     protected $fontneService;
 
-    public function __construct(FontneService $fontneService)
-    {
+    protected $attachmentService;
+
+    public function __construct(
+        FontneService $fontneService,
+        FeedbackSurveyAttachmentService $attachmentService,
+    ) {
         $this->fontneService = $fontneService;
+        $this->attachmentService = $attachmentService;
     }
 
     public function publicSurvey($identifier)
@@ -64,6 +71,7 @@ class FeedbackSurveyController extends Controller
             'product_interested' => 'nullable|string|max:255',
             'status_lead' => 'required|string',
             'potential_revenue' => 'nullable|string|max:255',
+            ...FeedbackSurveyAttachmentService::validationRules(),
         ]);
 
         if ($validator->fails()) {
@@ -98,6 +106,11 @@ class FeedbackSurveyController extends Controller
         unset($updateData['has_documentation']);
         unset($updateData['has_business_card']);
         unset($updateData['actual_end_datetime']);
+
+        $updateData = array_merge(
+            $updateData,
+            $this->attachmentService->store($request, $survey),
+        );
 
         $survey->update($updateData);
 
@@ -137,6 +150,7 @@ class FeedbackSurveyController extends Controller
             'product_interested' => 'nullable|string|max:255',
             'status_lead' => 'required|string',
             'potential_revenue' => 'nullable|string|max:255',
+            ...FeedbackSurveyAttachmentService::validationRules(),
         ]);
 
         if ($validator->fails()) {
@@ -181,6 +195,11 @@ class FeedbackSurveyController extends Controller
 
         $survey = FeedbackSurvey::create($surveyData);
 
+        $attachmentData = $this->attachmentService->store($request, $survey);
+        if ($attachmentData !== []) {
+            $survey->update($attachmentData);
+        }
+
         $this->fontneService->sendSalesBlitzSurveyCompletedNotification($survey);
 
         return redirect()->route('sales_mission.surveys.public.thank_you')->with('success', 'Sales blitz report submitted successfully!');
@@ -199,6 +218,24 @@ class FeedbackSurveyController extends Controller
             ->firstOrFail(); // Abort with 404 if not found
 
         return view('sales_mission.surveys.public-view-feedback', compact('survey'));
+    }
+
+    public function publicAttachment($identifier, $type)
+    {
+        $survey = FeedbackSurvey::findByIdentifier($identifier);
+        $pathColumn = FeedbackSurveyAttachmentService::pathColumnForType($type);
+
+        abort_if(! $survey || ! $survey->is_completed || ! $pathColumn, 404);
+
+        $path = $survey->{$pathColumn};
+        abort_if(! $path || ! Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response($path, null, [
+            'Cache-Control' => 'private, max-age=3600',
+            'Content-Disposition' => 'inline',
+            'Content-Type' => Storage::disk('local')->mimeType($path) ?: 'application/octet-stream',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function thankYou()

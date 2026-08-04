@@ -48,7 +48,7 @@
         <div class="bg-white shadow-xl rounded-b-xl p-6 sm:p-8">
             <p class="text-gray-600 mb-8 text-center text-xs sm:text-sm">Please fill out this form to report the details and outcome of your sales blitz activity.</p>
 
-            <form action="{{ route('sales_mission.surveys.public.sales_blitz_submit') }}" method="POST" class="space-y-10"> 
+            <form action="{{ route('sales_mission.surveys.public.sales_blitz_submit') }}" method="POST" enctype="multipart/form-data" class="space-y-10">
                 @csrf
 
                 @if ($errors->any())
@@ -225,6 +225,8 @@
                     </div>
                 </fieldset>
 
+                @include('sales_mission.surveys.partials.optional-attachments')
+
                 <div class="flex justify-center pt-4"> 
                      <button type="submit" 
                              class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg shadow-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-150 ease-in-out transform hover:scale-105 active:scale-95">
@@ -292,4 +294,4 @@
         });
     </script>
 </body>
-</html> 
+</html>

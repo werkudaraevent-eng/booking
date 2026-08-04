@@ -38,6 +38,8 @@ class FeedbackSurvey extends Model
         'key_discussion_points',
         'has_documentation',
         'has_business_card',
+        'visit_photo_path',
+        'business_card_path',
         'completed_at',
         'viewed_at',
         'last_viewed_at',

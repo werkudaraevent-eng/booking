@@ -3,12 +3,17 @@
 namespace Tests\Feature\SalesMission;
 
 use App\Domains\Sales\Controllers\SalesMission\FeedbackSurveyController;
+use App\Domains\Sales\Services\FeedbackSurveyAttachmentService;
 use App\Services\FontneService;
 use Mockery;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Tests\TestCase;
 
 class CompletedFeedbackSurveyRedirectTest extends TestCase
 {
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function test_completed_survey_redirects_to_its_public_feedback_view(): void
     {
         $identifier = 'nindy-amalia-werkudara';
@@ -20,7 +25,10 @@ class CompletedFeedbackSurveyRedirectTest extends TestCase
             ->with($identifier)
             ->andReturn($survey);
 
-        $controller = new FeedbackSurveyController(Mockery::mock(FontneService::class));
+        $controller = new FeedbackSurveyController(
+            Mockery::mock(FontneService::class),
+            Mockery::mock(FeedbackSurveyAttachmentService::class),
+        );
         $response = $controller->publicSurvey($identifier);
 
         $this->assertSame(

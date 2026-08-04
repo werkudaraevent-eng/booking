@@ -86,7 +86,7 @@
 
             <p class="text-gray-600 mb-8 text-center text-xs sm:text-sm">We appreciate you taking the time to provide feedback on our recent visit.</p>
 
-            <form action="{{ route('sales_mission.surveys.public.submit', $survey->url_slug ?: $survey->survey_token) }}" method="POST" class="space-y-10">
+            <form action="{{ route('sales_mission.surveys.public.submit', $survey->url_slug ?: $survey->survey_token) }}" method="POST" enctype="multipart/form-data" class="space-y-10">
                 @csrf
 
                 @if ($errors->any())
@@ -241,6 +241,8 @@
                 </div>
             </fieldset>
 
+                @include('sales_mission.surveys.partials.optional-attachments')
+
                 <div class="flex justify-center pt-4">
                      <button type="submit" 
                              class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg shadow-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-150 ease-in-out transform hover:scale-105 active:scale-95">
@@ -304,4 +306,4 @@
         });
     </script>
 </body>
-</html> 
+</html>
