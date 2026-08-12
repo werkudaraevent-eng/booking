@@ -114,6 +114,9 @@ class SalesReportsController extends Controller
                     'potential_revenue' => $survey->potential_revenue,
                     'key_discussion_points' => $survey->key_discussion_points,
                     'submitted_at' => $survey->completed_at,
+                    'submission_url' => $survey->public_view_url,
+                    'visit_photo_url' => $survey->visit_photo_url,
+                    'business_card_url' => $survey->business_card_url,
                 ];
             });
 
@@ -212,6 +215,9 @@ class SalesReportsController extends Controller
                 'Product Interest',
                 'Potential Revenue',
                 'Submitted At',
+                'Submission URL',
+                'Visit Photo URL',
+                'Business Card URL',
             ];
 
             $writer->addRow(Row::fromValues($headers, $headerStyle));
@@ -254,6 +260,9 @@ class SalesReportsController extends Controller
                     $survey->product_interested,
                     $survey->potential_revenue,
                     optional($survey->completed_at)->format('d M Y H:i'),
+                    $survey->public_view_url,
+                    $survey->visit_photo_url,
+                    $survey->business_card_url,
                 ]));
             }
 

@@ -196,6 +196,37 @@ class FeedbackSurvey extends Model
     }
 
     /**
+     * Get the public URL for an uploaded survey attachment.
+     */
+    public function attachmentUrl(string $type): ?string
+    {
+        $pathColumn = match ($type) {
+            'visit-photo' => 'visit_photo_path',
+            'business-card' => 'business_card_path',
+            default => null,
+        };
+
+        if (! $pathColumn || ! $this->{$pathColumn}) {
+            return null;
+        }
+
+        return route('sales_mission.surveys.public.attachment', [
+            'identifier' => $this->url_slug ?: $this->survey_token,
+            'type' => $type,
+        ]);
+    }
+
+    public function getVisitPhotoUrlAttribute(): ?string
+    {
+        return $this->attachmentUrl('visit-photo');
+    }
+
+    public function getBusinessCardUrlAttribute(): ?string
+    {
+        return $this->attachmentUrl('business-card');
+    }
+
+    /**
      * Find survey by slug or token (for backward compatibility)
      */
     public static function findByIdentifier(string $identifier): ?self

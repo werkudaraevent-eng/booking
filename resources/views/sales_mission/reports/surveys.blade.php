@@ -152,12 +152,13 @@
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Decision Maker</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Next Follow Up</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Attachments</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200" id="survey_table_body">
                         <tr>
-                            <td colspan="9" class="px-6 py-4 text-center text-gray-500">
+                            <td colspan="10" class="px-6 py-4 text-center text-gray-500">
                                 Select filters and click "View Report" to see data
                             </td>
                         </tr>
@@ -260,11 +261,26 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('survey-count').textContent = `${surveys.length} surveys found`;
 
         surveys.forEach(survey => {
+            const attachmentLink = (url, label, objectClass = 'object-cover') => {
+                if (!url) return '';
+
+                const safeUrl = escapeHtml(url);
+                const safeLabel = escapeHtml(label);
+
+                return `
+                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                       title="Open ${safeLabel}"
+                       class="block h-11 w-14 overflow-hidden rounded border border-gray-200 bg-gray-50 hover:border-sales focus:outline-none focus:ring-2 focus:ring-sales">
+                        <img src="${safeUrl}" alt="${safeLabel}" loading="lazy" class="h-full w-full ${objectClass}">
+                    </a>
+                `;
+            };
+
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-gray-50 transition-colors duration-150';
             tr.innerHTML = `
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    <div class="font-medium">${survey.team_name || '-'}</div>
+                    <div class="font-medium">${escapeHtml(survey.team_name || '-')}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     ${survey.visit_date ? new Date(survey.visit_date).toLocaleDateString('en-GB', {
@@ -280,25 +296,32 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                    <div class="font-medium text-gray-900">${survey.company_name || '-'}</div>
+                    <div class="font-medium text-gray-900">${escapeHtml(survey.company_name || '-')}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    <div class="font-medium">${survey.contact_name || '-'}</div>
-                    <div class="text-xs text-gray-500">${survey.contact_job_title || ''}</div>
+                    <div class="font-medium">${escapeHtml(survey.contact_name || '-')}</div>
+                    <div class="text-xs text-gray-500">${escapeHtml(survey.contact_job_title || '')}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
                     <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusClass(survey.status_lead)}">
-                        ${survey.status_lead || '-'}
+                        ${escapeHtml(survey.status_lead || '-')}
                     </span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                    <div class="font-medium text-gray-900">${survey.decision_maker_status || '-'}</div>
+                    <div class="font-medium text-gray-900">${escapeHtml(survey.decision_maker_status || '-')}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                    <div class="font-medium text-gray-900">${survey.next_follow_up || '-'}</div>
+                    <div class="font-medium text-gray-900">${escapeHtml(survey.next_follow_up || '-')}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                    <div class="flex gap-2">
+                        ${attachmentLink(survey.visit_photo_url, 'Visit Photo')}
+                        ${attachmentLink(survey.business_card_url, 'Business Card', 'object-contain')}
+                        ${!survey.visit_photo_url && !survey.business_card_url ? '<span class="text-gray-400">-</span>' : ''}
+                    </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-right">
-                    <a href="/feedback/view/${survey.survey_token}" target="_blank" class="inline-flex items-center px-3 py-1.5 border border-green-300 text-xs font-medium rounded-md shadow-sm text-green-700 bg-green-100 hover:bg-green-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">
+                    <a href="${escapeHtml(survey.submission_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 border border-green-300 text-xs font-medium rounded-md shadow-sm text-green-700 bg-green-100 hover:bg-green-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">
                         <svg class="h-4 w-4 mr-1.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.022 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
                         View Submission
                     </a>
@@ -306,6 +329,15 @@ document.addEventListener('DOMContentLoaded', function() {
             `;
             tbody.appendChild(tr);
         });
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
     }
 
     // Function to get status class
@@ -430,4 +462,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-@endpush 
+@endpush
