@@ -23,7 +23,7 @@ class ActivityExport implements FromQuery, WithHeadings, WithMapping
         $query = Activity::query()
             ->where('activity_type', 'Sales Mission')
             ->whereHas('salesMissionDetail')
-            ->with(['department', 'salesMissionDetail', 'teamAssignments.team']);
+            ->with(['department', 'salesMissionDetail.company', 'teamAssignments.team']);
 
         // Join dengan sales_mission_details untuk sorting/filtering
         $query->join('sales_mission_details', 'activities.id', '=', 'sales_mission_details.activity_id');
@@ -91,9 +91,10 @@ class ActivityExport implements FromQuery, WithHeadings, WithMapping
     {
         return [
             'ID',
-            'Nama Kegiatan',
+            'Nama Sales / Team',
             'Nama Perusahaan',
             'PIC Perusahaan',
+            'Alamat Kantor',
             'Kota',
             'Provinsi',
             'Tanggal Mulai',
@@ -109,6 +110,8 @@ class ActivityExport implements FromQuery, WithHeadings, WithMapping
             $activity->name,
             $activity->salesMissionDetail->company_name ?? '-',
             $activity->salesMissionDetail->company_pic ?? '-',
+            $activity->salesMissionDetail->company_address
+                ?: ($activity->salesMissionDetail->company?->address ?: '-'),
             $activity->city,
             $activity->province,
             Carbon::parse($activity->start_datetime)->format('d-m-Y H:i'),
