@@ -3,6 +3,7 @@
 namespace App\Domains\Sales\Controllers;
 
 use App\Exports\Sales\ActivityExport;
+use App\Exports\Sales\SalesMissionExportColumns;
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Department;
@@ -657,9 +658,6 @@ class SalesMissionController extends Controller
         // Query dasar - get ALL Sales Mission activities without filtering
         $query = Activity::where('activity_type', 'Sales Mission');
 
-        // First check if there's any data at all
-        $totalRecords = $query->count();
-
         // Skip time filtering for debugging purposes
         if ($request->has('debug')) {
             // Don't apply time filters for debug mode
@@ -680,7 +678,11 @@ class SalesMissionController extends Controller
         }
 
         // Use left join to include activities without salesMissionDetail
-        $query->with(['salesMissionDetail', 'department']);
+        $query->with([
+            'salesMissionDetail.company',
+            'department',
+            'teamAssignments.team',
+        ]);
         $activities = $query->orderBy('start_datetime', 'desc')->get();
 
         // Tentukan judul laporan berdasarkan jenis dan periode
@@ -699,85 +701,35 @@ class SalesMissionController extends Controller
         // Add header row dengan style (menggunakan API yang benar)
         $headerStyle = (new Style)
             ->setFontBold()
-            ->setFontSize(12);
+            ->setFontSize(11)
+            ->setFontColor('FFFFFF')
+            ->setBackgroundColor('17365D')
+            ->setShouldWrapText();
 
         // Set report title
         $writer->addRow(Row::fromValues([$reportTitle], $headerStyle));
-        $writer->addRow(Row::fromValues(['Generated at: '.now()->format('Y-m-d H:i:s')]));
-
-        // Add more detailed debug info
-        $writer->addRow(Row::fromValues([
-            'Debug Info: Found '.$activities->count().' records out of '.$totalRecords.' total Sales Missions',
-        ]));
-
-        // List activity IDs for debugging
-        $ids = $activities->pluck('id')->join(', ');
-        $writer->addRow(Row::fromValues(['Activity IDs: '.$ids]));
-
-        // Count activities with and without salesMissionDetail
-        $withDetails = $activities->filter(function ($activity) {
-            return $activity->salesMissionDetail !== null;
-        })->count();
-
-        $withoutDetails = $activities->count() - $withDetails;
-
-        $writer->addRow(Row::fromValues([
-            'Activities with details: '.$withDetails.' | Activities without details: '.$withoutDetails,
-        ]));
-
+        $writer->addRow(Row::fromValues(['Dibuat pada: '.now()->format('d-m-Y H:i:s')]));
+        $writer->addRow(Row::fromValues(['Total data: '.$activities->count().' Sales Mission']));
         $writer->addRow(Row::fromValues(['']));
 
         // Add headers based on report type
         if ($reportType === 'sales_missions' || empty($reportType)) {
-            $headers = ['Company', 'PIC', 'Position', 'Contact', 'Email', 'Date', 'Location', 'Employee', 'Department', 'Description'];
-            $writer->addRow(Row::fromValues($headers, $headerStyle));
+            $sheet = $writer->getCurrentSheet();
+            foreach ([10, 20, 28, 24, 24, 30, 42, 20, 20, 24, 22, 20, 30, 48, 16] as $index => $width) {
+                $sheet->setColumnWidth($width, $index + 1);
+            }
+
+            $writer->addRow(Row::fromValues(SalesMissionExportColumns::HEADINGS, $headerStyle));
 
             // Add data rows
             foreach ($activities as $activity) {
                 try {
-                    // Check if salesMissionDetail exists
-                    if (! $activity->salesMissionDetail) {
-                        $writer->addRow(Row::fromValues([
-                            $activity->id.' - No company info', // Use ID as identifier
-                            '-',
-                            '-',
-                            '-',
-                            '-',
-                            Carbon::parse($activity->start_datetime)->format('Y-m-d H:i'),
-                            $activity->city.', '.$activity->province,
-                            $activity->name,
-                            $activity->department->name ?? 'N/A',
-                            $activity->description,
-                        ]));
-
-                        continue;
-                    }
-
-                    $writer->addRow(Row::fromValues([
-                        $activity->salesMissionDetail->company_name,
-                        $activity->salesMissionDetail->company_pic,
-                        $activity->salesMissionDetail->company_position,
-                        $activity->salesMissionDetail->company_contact,
-                        $activity->salesMissionDetail->company_email,
-                        Carbon::parse($activity->start_datetime)->format('Y-m-d H:i'),
-                        $activity->city.', '.$activity->province,
-                        $activity->name,
-                        $activity->department->name ?? 'N/A',
-                        $activity->description,
-                    ]));
+                    $writer->addRow(Row::fromValues(SalesMissionExportColumns::map($activity)));
                 } catch (\Exception $e) {
                     // Log the error but continue processing
                     $writer->addRow(Row::fromValues([
                         'Error with ID '.$activity->id.': '.$e->getMessage(),
-                        '-',
-                        '-',
-                        '-',
-                        '-',
-                        '-',
-                        '-',
-                        '-',
-                        '-',
-                        '-',
+                        ...array_fill(0, 14, '-'),
                     ]));
                 }
             }
