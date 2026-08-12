@@ -107,19 +107,18 @@ class ActivityExport implements FromQuery, WithColumnWidths, WithEvents, WithHea
         return [
             'A' => 10,
             'B' => 20,
-            'C' => 28,
+            'C' => 24,
             'D' => 24,
-            'E' => 24,
-            'F' => 30,
-            'G' => 42,
+            'E' => 30,
+            'F' => 42,
+            'G' => 20,
             'H' => 20,
-            'I' => 20,
-            'J' => 24,
-            'K' => 22,
-            'L' => 20,
-            'M' => 30,
-            'N' => 48,
-            'O' => 16,
+            'I' => 24,
+            'J' => 22,
+            'K' => 20,
+            'L' => 30,
+            'M' => 48,
+            'N' => 16,
         ];
     }
 
@@ -150,10 +149,10 @@ class ActivityExport implements FromQuery, WithColumnWidths, WithEvents, WithHea
             AfterSheet::class => function (AfterSheet $event) {
                 $sheet = $event->sheet->getDelegate();
                 $lastRow = max(1, $sheet->getHighestRow());
-                $range = 'A1:O'.$lastRow;
+                $range = 'A1:N'.$lastRow;
 
                 $sheet->freezePane('A2');
-                $sheet->setAutoFilter('A1:O1');
+                $sheet->setAutoFilter('A1:N1');
                 $sheet->getRowDimension(1)->setRowHeight(30);
                 $sheet->getStyle($range)->getAlignment()
                     ->setVertical('top')
@@ -163,9 +162,9 @@ class ActivityExport implements FromQuery, WithColumnWidths, WithEvents, WithHea
                     ->setColor(new \PhpOffice\PhpSpreadsheet\Style\Color('D9E2F3'));
 
                 if ($lastRow > 1) {
-                    $sheet->getStyle('A2:O'.$lastRow)->getAlignment()->setHorizontal('left');
+                    $sheet->getStyle('A2:N'.$lastRow)->getAlignment()->setHorizontal('left');
                     $sheet->getStyle('A2:B'.$lastRow)->getAlignment()->setHorizontal('center');
-                    $sheet->getStyle('O2:O'.$lastRow)->getAlignment()->setHorizontal('center');
+                    $sheet->getStyle('N2:N'.$lastRow)->getAlignment()->setHorizontal('center');
                 }
             },
         ];

@@ -715,7 +715,7 @@ class SalesMissionController extends Controller
         // Add headers based on report type
         if ($reportType === 'sales_missions' || empty($reportType)) {
             $sheet = $writer->getCurrentSheet();
-            foreach ([10, 20, 28, 24, 24, 30, 42, 20, 20, 24, 22, 20, 30, 48, 16] as $index => $width) {
+            foreach ([10, 20, 24, 24, 30, 42, 20, 20, 24, 22, 20, 30, 48, 16] as $index => $width) {
                 $sheet->setColumnWidth($width, $index + 1);
             }
 
@@ -729,7 +729,7 @@ class SalesMissionController extends Controller
                     // Log the error but continue processing
                     $writer->addRow(Row::fromValues([
                         'Error with ID '.$activity->id.': '.$e->getMessage(),
-                        ...array_fill(0, 14, '-'),
+                        ...array_fill(0, 13, '-'),
                     ]));
                 }
             }

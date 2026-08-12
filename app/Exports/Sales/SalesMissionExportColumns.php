@@ -10,7 +10,6 @@ class SalesMissionExportColumns
     public const HEADINGS = [
         'ID',
         'Tanggal Kunjungan',
-        'Nama Sales / Team',
         'Departemen',
         'Tim yang Ditugaskan',
         'Nama Perusahaan',
@@ -40,7 +39,6 @@ class SalesMissionExportColumns
             $activity->start_datetime
                 ? Carbon::parse($activity->start_datetime)->format('d-m-Y H:i')
                 : '-',
-            self::value($activity->name),
             self::value($activity->department?->name),
             $assignedTeams ?: 'Belum Ditugaskan',
             self::value($detail?->company_name),

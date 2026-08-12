@@ -27,7 +27,6 @@ class ActivityExportTest extends TestCase
         $this->assertSame([
             'ID',
             'Tanggal Kunjungan',
-            'Nama Sales / Team',
             'Departemen',
             'Tim yang Ditugaskan',
             'Nama Perusahaan',
@@ -43,7 +42,7 @@ class ActivityExportTest extends TestCase
         ], $export->headings());
     }
 
-    public function test_mapping_uses_the_sales_name_team_and_visit_office_address(): void
+    public function test_mapping_uses_department_team_contact_and_visit_office_address(): void
     {
         $company = (new Company)->forceFill([
             'address' => 'Alamat master perusahaan',
@@ -82,7 +81,6 @@ class ActivityExportTest extends TestCase
         $this->assertSame([
             123,
             '12-08-2026 09:30',
-            'NAMA SALES',
             'Commercial',
             'Sales Team Alpha',
             'PT Example',
@@ -124,7 +122,7 @@ class ActivityExportTest extends TestCase
 
         $export = new ActivityExport(new Request);
 
-        $this->assertSame('Alamat master perusahaan', $export->map($activity)[6]);
+        $this->assertSame('Alamat master perusahaan', $export->map($activity)[5]);
     }
 
     public function test_mapping_uses_readable_defaults_for_missing_contact_data(): void
@@ -145,13 +143,13 @@ class ActivityExportTest extends TestCase
 
         $row = (new ActivityExport(new Request))->map($activity);
 
-        $this->assertSame('-', $row[3]);
-        $this->assertSame('Belum Ditugaskan', $row[4]);
+        $this->assertSame('-', $row[2]);
+        $this->assertSame('Belum Ditugaskan', $row[3]);
+        $this->assertSame('-', $row[9]);
         $this->assertSame('-', $row[10]);
         $this->assertSame('-', $row[11]);
         $this->assertSame('-', $row[12]);
-        $this->assertSame('-', $row[13]);
-        $this->assertSame('Terjadwal', $row[14]);
+        $this->assertSame('Terjadwal', $row[13]);
     }
 
     public function test_export_layout_keeps_the_table_readable_in_excel(): void
@@ -163,7 +161,7 @@ class ActivityExportTest extends TestCase
             $export->headings(),
             array_fill(0, count($export->headings()), 'Sample data'),
         ]);
-        $worksheet->getStyle('A1:O1')->applyFromArray($export->styles($worksheet)[1]);
+        $worksheet->getStyle('A1:N1')->applyFromArray($export->styles($worksheet)[1]);
 
         $listener = $export->registerEvents()[AfterSheet::class];
         $listener(new AfterSheet(new Sheet($worksheet), $export));
@@ -177,12 +175,12 @@ class ActivityExportTest extends TestCase
         $reloaded = IOFactory::load($path)->getActiveSheet();
 
         $this->assertSame('A2', $reloaded->getFreezePane());
-        $this->assertSame('A1:O1', $reloaded->getAutoFilter()->getRange());
+        $this->assertSame('A1:N1', $reloaded->getAutoFilter()->getRange());
         $this->assertTrue($reloaded->getStyle('A1')->getFont()->getBold());
         $this->assertSame('FFFFFF', $reloaded->getStyle('A1')->getFont()->getColor()->getRGB());
         $this->assertSame('17365D', $reloaded->getStyle('A1')->getFill()->getStartColor()->getRGB());
-        $this->assertTrue($reloaded->getStyle('N2')->getAlignment()->getWrapText());
-        $this->assertSame(48.0, $reloaded->getColumnDimension('N')->getWidth());
+        $this->assertTrue($reloaded->getStyle('M2')->getAlignment()->getWrapText());
+        $this->assertSame(48.0, $reloaded->getColumnDimension('M')->getWidth());
 
         @unlink($path);
     }
