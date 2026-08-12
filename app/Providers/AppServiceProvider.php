@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Models\Activity;
 use App\Services\FontneService;
 use Carbon\Carbon;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,6 +28,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        RateLimiter::for('sales-contacts', function (Request $request) {
+            $limit = max(1, (int) config('sales-contacts-api.rate_limit', 60));
+            $tokenFingerprint = hash('sha256', (string) $request->bearerToken());
+
+            return Limit::perMinute($limit)->by($tokenFingerprint);
+        });
+
         // Add automatic status updates for activities based on current time
         Activity::retrieved(function ($activity) {
             if (! isset($activity->status)) {
