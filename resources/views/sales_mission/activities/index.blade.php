@@ -607,6 +607,7 @@
             onChange: function(selectedDates, dateStr, instance) {
                 if (instance.input.id === 'startDateFilter') {
                     document.getElementById('startDateParam').value = dateStr;
+                    updateExportUrl();
                     submitFilterForm();
                 }
             }
@@ -836,6 +837,7 @@
         const submitFilterForm = () => {
             searchParam.value = searchInput.value;
             assignmentStatusParam.value = assignmentStatusFilter.value;
+            startDateParam.value = startDateFilter.value;
             locationParam.value = locationFilter.value;
             filterForm.submit();
         };
@@ -864,6 +866,7 @@
         filterForm.addEventListener('submit', function(e) {
             searchParam.value = searchInput.value;
             assignmentStatusParam.value = assignmentStatusFilter.value;
+            startDateParam.value = startDateFilter.value;
             locationParam.value = locationFilter.value;
         });
 
@@ -1073,12 +1076,12 @@
             const location = locationFilter.value;
             
             const query = {
+                // Preserve sort parameters while current filter controls take priority.
+                ...Object.fromEntries(new URLSearchParams(window.location.search)),
                 search: search,
                 assignment_status: assignmentStatus,
                 start_date: startDate,
                 filter_location: location,
-                // also include sort parameters from the current URL
-                ...Object.fromEntries(new URLSearchParams(window.location.search))
             };
 
             const non_empty_query = Object.fromEntries(Object.entries(query).filter(([_, v]) => v != ''));
@@ -1089,11 +1092,6 @@
 
         searchInput.addEventListener('input', updateExportUrl);
         assignmentStatusFilter.addEventListener('change', updateExportUrl);
-        flatpickr(startDateFilter, {
-            onChange: function(selectedDates, dateStr, instance) {
-                updateExportUrl();
-            }
-        });
         locationFilter.addEventListener('change', updateExportUrl);
         
         // Initial call to set the URL on page load
@@ -1109,4 +1107,4 @@
     });
 </script>
 @endpush
-@endsection 
+@endsection
